@@ -264,12 +264,26 @@ function renderActiveResource(res) {
       ${res.descripcion ? `<div class="muted">${escapeHtml(res.descripcion)}</div>` : ""}
     </div>
     <div style="display:flex;gap:.45rem;flex-wrap:wrap">
+      <button type="button" class="btn btn-outline btn-sm" id="btnResourceQuanta">Usar en Quanta IA</button>
       ${isExternal
         ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(res.url)}" target="_blank" rel="noopener">Abrir enlace</a>`
         : `<a class="btn btn-outline btn-sm" href="${escapeHtml(res.url)}" target="_blank" rel="noopener">Nueva pestaña</a>
            <a class="btn btn-primary btn-sm" href="${escapeHtml(res.url)}" download>Descargar</a>`}
     </div>
   `;
+
+  const rqBtn = document.getElementById("btnResourceQuanta");
+  if (rqBtn) {
+    rqBtn.addEventListener("click", () => {
+      if (window.QuantaBridge) {
+        window.QuantaBridge.openQuantaModal({
+          classId: AulaState.currentClass?.id,
+          resId: res.id,
+          tab: "qtabResource",
+        });
+      }
+    });
+  }
 
   document.querySelectorAll("#modalResourcesList .res-item").forEach((el) => {
     el.classList.toggle("active", el.dataset.resId === res.id);
@@ -406,6 +420,22 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btnIupac").addEventListener("click", openIupac);
   document.getElementById("sideBtnIupac").addEventListener("click", openIupac);
 
+  const openQuantaCatalog = () => {
+    closeMobileSidebar();
+    if (window.QuantaBridge) window.QuantaBridge.openQuantaModal({ tab: "qtabCatalog" });
+  };
+  document.getElementById("btnQuantaGlobal").addEventListener("click", openQuantaCatalog);
+  document.getElementById("sideBtnQuanta").addEventListener("click", openQuantaCatalog);
+  document.getElementById("btnClassQuanta").addEventListener("click", () => {
+    if (window.QuantaBridge) {
+      window.QuantaBridge.openQuantaModal({
+        classId: AulaState.currentClass?.id,
+        resId: AulaState.currentResource?.id,
+        tab: "qtabClass",
+      });
+    }
+  });
+
   document.querySelectorAll("#iupacTabs .chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       document.querySelectorAll("#iupacTabs .chip").forEach((c) => c.classList.remove("active"));
@@ -461,7 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      ["lightboxModal", "adminModal", "loginModal", "classModal"].forEach((id) => {
+      ["quantaModal", "lightboxModal", "adminModal", "loginModal", "classModal"].forEach((id) => {
         if (!document.getElementById(id).classList.contains("hidden")) closeModal(id);
       });
     }

@@ -17,6 +17,14 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
   }
 }
 
+Write-Host "==> Actualizando indices estaticos para Quanta IA..." -ForegroundColor Cyan
+$GenScript = Join-Path $RepoRoot "scripts\generar_indice_quanta.py"
+if ((Test-Path $GenScript) -and (Get-Command python -ErrorAction SilentlyContinue)) {
+  python -u $GenScript
+} else {
+  Write-Host "Aviso: Python no disponible o script no encontrado; omitiendo regeneracion automatica." -ForegroundColor Yellow
+}
+
 Write-Host "==> Revisando estado del repositorio..." -ForegroundColor Cyan
 & $GitCmd status
 

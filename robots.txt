@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eblaguzmania-droid.github.io/Profe-Luis-Javier/sitemap.xml

@@ -15,6 +15,17 @@ Plataforma web educativa clara estilo **Google Classroom**, publicada con **GitH
 3. Define tu **usuario** y **contraseña** (mínimo 8 caracteres) y pega un *Fine-Grained Personal Access Token* de GitHub con permiso `Contents: Read and write` sobre `Profe-Luis-Javier`.
 4. Pulsa **Guardar cuenta cifrada**. Desde ese momento podrás entrar con **Usuario + Contraseña** desde cualquier celular, tablet o computadora para crear clases y subir videos/documentos.
 
+## Integración con Quanta IA
+El sitio expone endpoints públicos HTTPS (con CORS abierto y sin restricciones de `iframe`) para que **Quanta IA** y su asistente **Quanti** puedan leer, enlazar e incrustar las clases y materiales sin depender de JavaScript:
+
+- **Índice para IA (`llms.txt`):** https://eblaguzmania-droid.github.io/Profe-Luis-Javier/llms.txt
+- **Catálogo HTML estático (sin JS):** https://eblaguzmania-droid.github.io/Profe-Luis-Javier/catalogo.html
+- **API pública JSON (URLs absolutas):** https://eblaguzmania-droid.github.io/Profe-Luis-Javier/api/catalogo.json
+- **Reproductor embebible (`iframe`):** https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html
+- **Páginas estáticas por clase:** `clases/<id>.html` (con metadatos OpenGraph y Schema.org JSON-LD).
+
+Todos estos archivos se regeneran automáticamente al publicar con `scripts/publicar.ps1` o al crear/editar clases y materiales desde el **Panel Docente** web.
+
 ## Cómo publicar cambios desde tu PC con Git
 ```powershell
 .\scripts\publicar.ps1 -Mensaje "Nueva clase de Hidrocarburos"

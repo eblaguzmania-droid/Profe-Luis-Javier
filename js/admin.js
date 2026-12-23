@@ -69,7 +69,55 @@
     startEditClass(classId);
   };
 
-  async function commitClasesJson(msg) {
+  async function syncQuantaArtifacts(tok, changedClassId, baseMsg) {
+    if (!tok || !window.QuantaBridge) return true;
+    const data = window.AulaState.data;
+    const b64 = window.AulaAuth.utf8ToB64;
+    try {
+      // Secuencial con await para evitar conflictos HTTP 409 en la rama main
+      await window.AulaAuth.ghPutContent(
+        "api/catalogo.json",
+        b64(window.QuantaBridge.buildApiCatalogJson(data)),
+        `Sincronizar API Quanta IA: ${baseMsg}`,
+        tok
+      );
+      await window.AulaAuth.ghPutContent(
+        "llms.txt",
+        b64(window.QuantaBridge.buildLlmsTxt(data)),
+        `Sincronizar llms.txt: ${baseMsg}`,
+        tok
+      );
+      await window.AulaAuth.ghPutContent(
+        "catalogo.html",
+        b64(window.QuantaBridge.buildCatalogHtml(data)),
+        `Sincronizar catalogo.html: ${baseMsg}`,
+        tok
+      );
+      await window.AulaAuth.ghPutContent(
+        "sitemap.xml",
+        b64(window.QuantaBridge.buildSitemapXml(data)),
+        `Sincronizar sitemap.xml: ${baseMsg}`,
+        tok
+      );
+      if (changedClassId) {
+        const cls = (data.clases || []).find((c) => c.id === changedClassId);
+        if (cls) {
+          await window.AulaAuth.ghPutContent(
+            `clases/${cls.id}.html`,
+            b64(window.QuantaBridge.buildClassHtml(data, cls)),
+            `Sincronizar página estática ${cls.id}: ${baseMsg}`,
+            tok
+          );
+        }
+      }
+      return true;
+    } catch (err) {
+      console.warn("Advertencia sincronizando índices Quanta IA:", err);
+      return false;
+    }
+  }
+
+  async function commitClasesJson(msg, changedClassId = "") {
     const tok = window.AulaAuth.getToken();
     if (!tok) {
       window.refreshAulaUI();
@@ -78,8 +126,13 @@
     }
     const jsonStr = JSON.stringify(window.AulaState.data, null, 2) + "\n";
     await window.AulaAuth.ghPutContent("data/clases.json", window.AulaAuth.utf8ToB64(jsonStr), msg, tok);
+    const synced = await syncQuantaArtifacts(tok, changedClassId, msg);
     window.refreshAulaUI();
-    showToast("Publicado en GitHub. Pages se actualizará en 1–2 min.");
+    if (synced) {
+      showToast("Publicado en GitHub e índices Quanta IA actualizados (1–2 min en vivo).");
+    } else {
+      showToast("clases.json publicado, pero no se pudo sincronizar un índice secundario de Quanta IA.", 5000);
+    }
     return true;
   }
 
@@ -145,7 +198,7 @@
         const c = window.AulaState.data.clases.find((x) => x.id === cid);
         if (!c || !confirm("¿Quitar este material?")) return;
         c.recursos = (c.recursos || []).filter((r) => r.id !== rid);
-        try { await commitClasesJson(`Quitar recurso ${rid}`); }
+        try { await commitClasesJson(`Quitar recurso ${rid}`, cid); }
         catch (err) { showToast(err.message, 4500); }
       });
     });
@@ -295,8 +348,8 @@
         }
         clase.recursos = clase.recursos || [];
         clase.recursos.push({ id: `rec-${Date.now()}`, tipo, titulo, url: finalUrl, descripcion: desc });
-        setStatus("upProgress", "Actualizando clases.json...");
-        await commitClasesJson(`Agregar "${titulo}" a ${clase.titulo}`);
+        setStatus("upProgress", "Actualizando clases.json e índices Quanta IA...");
+        await commitClasesJson(`Agregar "${titulo}" a ${clase.titulo}`, clase.id);
         setStatus("upProgress", "¡Material publicado!");
         e.target.reset();
         document.getElementById("upFileInfo").textContent = "MP4, PDF, PPTX, DOCX, PNG, JPG • Límite recomendado: 25 MB";
@@ -334,18 +387,19 @@
             Object.assign(c, { titulo, grado, unidad, duracion, color, descripcion, objetivos });
             if (portada) c.portada = portada;
           }
-          await commitClasesJson(`Editar clase "${titulo}"`);
+          await commitClasesJson(`Editar clase "${titulo}"`, editId);
           setStatus("cfStatus", "Clase actualizada.");
         } else {
+          const newId = `${slugify(titulo)}-${Date.now().toString().slice(-4)}`;
           window.AulaState.data.clases.unshift({
-            id: `${slugify(titulo)}-${Date.now().toString().slice(-4)}`,
+            id: newId,
             titulo, grado, unidad,
             fecha: new Date().toISOString().slice(0, 10),
             duracion, destacada: false, color,
             portada: portada || "media/covers/cover_polaridad.png",
             descripcion, objetivos, recursos: [],
           });
-          await commitClasesJson(`Crear clase "${titulo}"`);
+          await commitClasesJson(`Crear clase "${titulo}"`, newId);
           setStatus("cfStatus", "¡Clase creada!");
         }
         document.getElementById("cfEditId").value = "";

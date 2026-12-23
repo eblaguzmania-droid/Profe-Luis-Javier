@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-23T19:48:02Z",
+  "baseUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/",
+  "endpoints": {
+    "home": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/",
+    "catalogHtml": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/catalogo.html",
+    "llmsTxt": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/llms.txt",
+    "apiJson": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/api/catalogo.json",
+    "embedPlayer": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html",
+    "sitemapXml": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/sitemap.xml"
+  },
+  "site": {
+    "title": "Aula de Química — Profe Luis Javier",
+    "subtitle": "Clases interactivas, videos explicativos 3D, presentaciones, guías PDF y recursos de laboratorio.",
+    "repoOwner": "eblaguzmania-droid",
+    "repoName": "Profe-Luis-Javier",
+    "branch": "main"
+  },
+  "totalClases": 3,
+  "totalRecursos": 16,
+  "clases": [
+    {
+      "id": "polaridad-molecular-3d",
+      "titulo": "Polaridad Molecular en 3D",
+      "grado": "5to Año",
+      "unidad": "Enlace Químico y Geometría",
+      "fecha": "2026-12-23",
+      "duracion": "3 min 19 s",
+      "color": "#00D4FF",
+      "descripcion": "Análisis visual en 3D de la polaridad del enlace (ΔEN), la geometría molecular y el momento dipolar neto en agua (H₂O), dióxido de carbono (CO₂), etanol (CH₃CH₂OH) y cetona/propanona (CH₃COCH₃).",
+      "objetivos": [
+        "Calcular la diferencia de electronegatividad (ΔEN) para clasificar enlaces polares y apolares.",
+        "Identificar la geometría angular (104.5°), lineal (180°), tetraédrica (109.5°) y trigonal plana (~120°).",
+        "Explicar por qué el CO₂ es apolar a pesar de poseer enlaces C=O polares."
+      ],
+      "portadaUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/covers/cover_polaridad.png",
+      "pageUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/clases/polaridad-molecular-3d.html",
+      "interactiveUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/index.html#clase=polaridad-molecular-3d",
+      "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=polaridad-molecular-3d",
+      "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=polaridad-molecular-3d\" width=\"100%\" height=\"620\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>",
+      "recursos": [
+        {
+          "id": "rec-pol-video",
+          "tipo": "video",
+          "titulo": "Video animado 3D — Polaridad Molecular (4.63 MB)",
+          "descripcion": "Video narrado en español con modelos 3D, flechas de dipolo y medidores animados.",
+          "relativeUrl": "media/videos/Polaridad_Molecular_3D_V3.mp4",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/videos/Polaridad_Molecular_3D_V3.mp4",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=polaridad-molecular-3d&recurso=rec-pol-video",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=polaridad-molecular-3d&amp;recurso=rec-pol-video\" width=\"100%\" height=\"520\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-pol-img",
+          "tipo": "imagen",
+          "titulo": "Vista resumen — Molécula de agua (H₂O)",
+          "descripcion": "Referencia visual de geometría angular, pares libres y momento dipolar.",
+          "relativeUrl": "media/covers/cover_polaridad.png",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/covers/cover_polaridad.png",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=polaridad-molecular-3d&recurso=rec-pol-img",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=polaridad-molecular-3d&amp;recurso=rec-pol-img\" width=\"100%\" height=\"520\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        }
+      ]
+    },
+    {
+      "id": "nomenclatura-oxigenados",
+      "titulo": "Nomenclatura de Compuestos Oxigenados",
+      "grado": "5to Año",
+      "unidad": "Química Orgánica • IUPAC",
+      "fecha": "2026-12-23",
+      "duracion": "3 min 24 s",
+      "color": "#FFD60A",
+      "descripcion": "Guía completa para nombrar compuestos orgánicos oxigenados monofuncionales y polifuncionales (2, 3 y 4 grupos funcionales) siguiendo el orden de prioridad IUPAC 1–16.",
+      "objetivos": [
+        "Aplicar el orden de prioridad IUPAC desde ácidos carboxílicos (#1) hasta alcanos (#16).",
+        "Distinguir sufijos principales y prefijos sustituyentes de alcoholes, fenoles, éteres, aldehídos, cetonas, ácidos, anhídridos y ésteres.",
+        "Nombrar y numerar correctamente moléculas polifuncionales ordenando prefijos alfabéticamente."
+      ],
+      "portadaUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/covers/cover_oxigenados.png",
+      "pageUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/clases/nomenclatura-oxigenados.html",
+      "interactiveUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/index.html#clase=nomenclatura-oxigenados",
+      "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados",
+      "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados\" width=\"100%\" height=\"620\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>",
+      "recursos": [
+        {
+          "id": "rec-oxi-video",
+          "tipo": "video",
+          "titulo": "Video explicativo — Compuestos Oxigenados (3.66 MB)",
+          "descripcion": "Explicación narrada de las 12 diapositivas con transiciones animadas.",
+          "relativeUrl": "media/videos/Nomenclatura_Compuestos_Oxigenados.mp4",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/videos/Nomenclatura_Compuestos_Oxigenados.mp4",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-video",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&amp;recurso=rec-oxi-video\" width=\"100%\" height=\"520\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-oxi-pdf",
+          "tipo": "pdf",
+          "titulo": "Presentación (PDF) — Nomenclatura de Oxigenados",
+          "descripcion": "12 diapositivas 16:9 en alta resolución listas para estudiar o imprimir.",
+          "relativeUrl": "media/docs/Nomenclatura_Compuestos_Oxigenados.pdf",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/docs/Nomenclatura_Compuestos_Oxigenados.pdf",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-pdf",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&amp;recurso=rec-oxi-pdf\" width=\"100%\" height=\"620\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-oxi-pptx",
+          "tipo": "documento",
+          "titulo": "Presentación editable (PPTX) — Nomenclatura de Oxigenados",
+          "descripcion": "Archivo PowerPoint editable con texto Segoe UI y transiciones nativas.",
+          "relativeUrl": "media/docs/Nomenclatura_Compuestos_Oxigenados.pptx",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/docs/Nomenclatura_Compuestos_Oxigenados.pptx",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-pptx",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&amp;recurso=rec-oxi-pptx\" width=\"100%\" height=\"480\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-oxi-tabla-pdf",
+          "tipo": "pdf",
+          "titulo": "Tabla de Prioridad IUPAC + Guía Polifuncionales (PDF)",
+          "descripcion": "Documento de 2 páginas con prioridades 1–16 y ejemplos de 2, 3 y 4 grupos.",
+          "relativeUrl": "media/docs/Tabla_Prioridad_Grupos_Funcionales.pdf",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/docs/Tabla_Prioridad_Grupos_Funcionales.pdf",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-tabla-pdf",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&amp;recurso=rec-oxi-tabla-pdf\" width=\"100%\" height=\"620\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-oxi-img-1",
+          "tipo": "imagen",
+          "titulo": "Lámina: Tabla de Prioridad IUPAC (1–16)",
+          "descripcion": "Estructura básica, sufijo, prefijo y ejemplo por grupo funcional.",
+          "relativeUrl": "media/images/01_Tabla_Prioridad_IUPAC.png",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/images/01_Tabla_Prioridad_IUPAC.png",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-img-1",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&amp;recurso=rec-oxi-img-1\" width=\"100%\" height=\"520\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-oxi-img-2",
+          "tipo": "imagen",
+          "titulo": "Lámina: Guía de Compuestos Polifuncionales",
+          "descripcion": "Ejemplos resueltos paso a paso con 2, 3 y 4 grupos funcionales.",
+          "relativeUrl": "media/images/02_Guia_Polifuncionales.png",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/images/02_Guia_Polifuncionales.png",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-img-2",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&amp;recurso=rec-oxi-img-2\" width=\"100%\" height=\"520\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-oxi-img-3",
+          "tipo": "imagen",
+          "titulo": "Escalera de prioridad — Grupos oxigenados",
+          "descripcion": "Comparación rápida de posiciones #1, #3, #4, #8, #9, #10 y #13.",
+          "relativeUrl": "media/images/escalera_prioridad_oxig.png",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/images/escalera_prioridad_oxig.png",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-img-3",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&amp;recurso=rec-oxi-img-3\" width=\"100%\" height=\"520\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-oxi-img-4",
+          "tipo": "imagen",
+          "titulo": "Anatomía de un nombre polifuncional",
+          "descripcion": "Desglose visual de Ácido 4-hidroxi-3-oxohex-5-enoico.",
+          "relativeUrl": "media/images/anatomia_nombre.png",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/images/anatomia_nombre.png",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-img-4",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&amp;recurso=rec-oxi-img-4\" width=\"100%\" height=\"520\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        }
+      ]
+    },
+    {
+      "id": "marcha-solubilidad-cuaternaria",
+      "titulo": "Marcha de Solubilidades y Mezcla Cuaternaria",
+      "grado": "Laboratorio",
+      "unidad": "Separación y Análisis Orgánico",
+      "fecha": "2026-12-23",
+      "duracion": "3 min 34 s",
+      "color": "#00E599",
+      "descripcion": "Procedimiento sistemático para clasificar y separar una mezcla cuaternaria (ácido benzoico, fenol, benzaldehído y benceno) mediante reactivos ácido-base: HCl 5%, NaHCO₃ 5%, NaOH 5%, H₃PO₄ 85% y H₂SO₄ concentrado.",
+      "objetivos": [
+        "Clasificar compuestos orgánicos en grupos Shriner (B, A₁, A₂, N e I).",
+        "Justificar la selectividad de NaHCO₃ vs. NaOH usando la escala de pKa.",
+        "Ejecutar y esquematizar la extracción y recuperación de cada fracción pura."
+      ],
+      "portadaUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/covers/cover_solubilidad.png",
+      "pageUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/clases/marcha-solubilidad-cuaternaria.html",
+      "interactiveUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/index.html#clase=marcha-solubilidad-cuaternaria",
+      "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria",
+      "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria\" width=\"100%\" height=\"620\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>",
+      "recursos": [
+        {
+          "id": "rec-sol-video",
+          "tipo": "video",
+          "titulo": "Video explicativo — Marcha de Solubilidades (3.70 MB)",
+          "descripcion": "Recorrido narrado por las 10 diapositivas de separación de la mezcla cuaternaria.",
+          "relativeUrl": "media/videos/Marcha_Solubilidad_Mezcla_Cuaternaria.mp4",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/videos/Marcha_Solubilidad_Mezcla_Cuaternaria.mp4",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&recurso=rec-sol-video",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&amp;recurso=rec-sol-video\" width=\"100%\" height=\"520\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-sol-pdf",
+          "tipo": "pdf",
+          "titulo": "Presentación (PDF) — Mezcla Cuaternaria",
+          "descripcion": "10 diapositivas 16:9 con embudos de decantación y ecuaciones químicas.",
+          "relativeUrl": "media/docs/Marcha_Solubilidad_Mezcla_Cuaternaria.pdf",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/docs/Marcha_Solubilidad_Mezcla_Cuaternaria.pdf",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&recurso=rec-sol-pdf",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&amp;recurso=rec-sol-pdf\" width=\"100%\" height=\"620\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-sol-pptx",
+          "tipo": "documento",
+          "titulo": "Presentación editable (PPTX) — Mezcla Cuaternaria",
+          "descripcion": "Archivo PowerPoint editable para proyectar en clase o laboratorio.",
+          "relativeUrl": "media/docs/Marcha_Solubilidad_Mezcla_Cuaternaria.pptx",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/docs/Marcha_Solubilidad_Mezcla_Cuaternaria.pptx",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&recurso=rec-sol-pptx",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&amp;recurso=rec-sol-pptx\" width=\"100%\" height=\"480\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-sol-img-1",
+          "tipo": "imagen",
+          "titulo": "Diagrama de flujo — Marcha de Shriner",
+          "descripcion": "Orden secuencial de pruebas con agua, ácidos y bases.",
+          "relativeUrl": "media/images/flowchart_shriner.png",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/images/flowchart_shriner.png",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&recurso=rec-sol-img-1",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&amp;recurso=rec-sol-img-1\" width=\"100%\" height=\"520\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-sol-img-2",
+          "tipo": "imagen",
+          "titulo": "Esquema integral de separación",
+          "descripcion": "Mapa completo desde la mezcla inicial hasta las 4 fracciones aisladas.",
+          "relativeUrl": "media/images/flowchart_cuaternaria.png",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/images/flowchart_cuaternaria.png",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&recurso=rec-sol-img-2",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&amp;recurso=rec-sol-img-2\" width=\"100%\" height=\"520\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-sol-img-3",
+          "tipo": "imagen",
+          "titulo": "Escala visual de pKa y reactivos",
+          "descripcion": "Relación entre HCl, ácido benzoico, NaHCO₃, fenol y NaOH.",
+          "relativeUrl": "media/images/pka_scale.png",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/images/pka_scale.png",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&recurso=rec-sol-img-3",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=marcha-solubilidad-cuaternaria&amp;recurso=rec-sol-img-3\" width=\"100%\" height=\"520\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,147 +1,162 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aula de Química — Profe Luis Javier</title>
-  <meta name="description" content="Plataforma de clases de Química con videos 3D, presentaciones, guías PDF y recursos de laboratorio.">
+  <meta name="description" content="Plataforma clara estilo Google Classroom para clases de Química con videos, PDFs, presentaciones y panel docente.">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Fondo decorativo estilo motion graphics -->
-  <div class="bg-decor" aria-hidden="true">
-    <div class="blob blob-cyan"></div>
-    <div class="blob blob-yellow"></div>
-    <div class="blob blob-mint"></div>
-    <div class="dot-grid"></div>
-  </div>
-
-  <!-- Barra de navegación superior -->
+  <!-- Barra superior limpia estilo Google Classroom -->
   <header class="topbar">
-    <div class="container topbar-inner">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn" id="btnSidebar" aria-label="Mostrar u ocultar menú" title="Menú">☰</button>
       <a href="#inicio" class="brand" id="brandHome">
-        <span class="brand-badge">LJ</span>
-        <div class="brand-text">
-          <span class="brand-title">Profe Luis Javier</span>
-          <span class="brand-sub">Aula de Química</span>
-        </div>
+        <span class="brand-mark">LJ</span>
+        <span class="brand-name">Aula de Química <span>• Profe Luis Javier</span></span>
       </a>
+    </div>
 
-      <nav class="nav-actions">
-        <button type="button" class="btn btn-ghost" id="btnIupac" title="Ver Tabla de Prioridad IUPAC">
-          <span>Tabla IUPAC</span>
-        </button>
-        <button type="button" class="btn btn-ghost btn-icon" id="btnTheme" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
-          <span id="themeIcon">☀️</span>
-        </button>
-        <button type="button" class="btn btn-accent" id="btnAdmin">
-          <span>+ Panel Docente</span>
-        </button>
-      </nav>
+    <div class="search-wrap" role="search">
+      <span aria-hidden="true">🔎</span>
+      <input type="search" id="searchInput" placeholder="Buscar clase, tema o material..." autocomplete="off">
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="btn btn-outline btn-sm" id="btnIupac">Tabla IUPAC</button>
+      <button type="button" class="icon-btn" id="btnTheme" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+        <span id="themeIcon">🌙</span>
+      </button>
+
+      <!-- Estado desconectado -->
+      <button type="button" class="btn btn-primary btn-sm" id="btnOpenLogin">Iniciar sesión</button>
+
+      <!-- Estado conectado (Admin) -->
+      <button type="button" class="btn btn-primary btn-sm hidden" id="btnQuickNewClass">+ Nueva clase</button>
+      <button type="button" class="admin-chip hidden" id="btnAdmin" title="Abrir Panel Docente">
+        <span class="admin-avatar" id="adminInitial">A</span>
+        <span id="adminLabel">Admin</span>
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm hidden" id="btnLogout" title="Cerrar sesión">Salir</button>
     </div>
   </header>
 
-  <main id="inicio">
-    <!-- Hero compacto -->
-    <section class="hero container">
-      <div class="hero-content">
-        <span class="pill pill-yellow">QUÍMICA ORGÁNICA Y GENERAL • RECURSOS INTERACTIVOS</span>
-        <h1 id="siteTitle">Aula de Química — <span class="gradient-text">Profe Luis Javier</span></h1>
-        <p id="siteSubtitle" class="hero-sub">
-          Clases interactivas, videos explicativos 3D, presentaciones editables, guías PDF y diagramas de laboratorio en un solo lugar.
-        </p>
-      </div>
-      <div class="hero-stats" id="heroStats">
-        <div class="stat-card">
-          <span class="stat-num" id="statClases">0</span>
-          <span class="stat-lbl">Clases</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num" id="statVideos">0</span>
-          <span class="stat-lbl">Videos</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num" id="statDocs">0</span>
-          <span class="stat-lbl">Guías y PDFs</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num" id="statRecursos">0</span>
-          <span class="stat-lbl">Recursos</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Barra de búsqueda y filtros -->
-    <section class="toolbar container">
-      <div class="search-box">
-        <span class="search-ico" aria-hidden="true">🔎</span>
-        <input type="search" id="searchInput" placeholder="Buscar clase, tema, compuesto o recurso (ej. etanol, IUPAC, benceno)..." autocomplete="off">
+  <div class="app-shell" id="appShell">
+    <!-- Sidebar lateral estilo Google Classroom -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación de clases">
+      <div class="sidebar-section">
+        <button type="button" class="nav-item active" data-side-grade="Todos">
+          <span class="nav-dot" style="background:#1967d2">⌂</span>
+          <span class="nav-text">Todas las clases</span>
+        </button>
+        <button type="button" class="nav-item" data-side-grade="5to Año">
+          <span class="nav-dot" style="background:#137333">5°</span>
+          <span class="nav-text">5to Año</span>
+        </button>
+        <button type="button" class="nav-item" data-side-grade="Laboratorio">
+          <span class="nav-dot" style="background:#007b83">L</span>
+          <span class="nav-text">Laboratorio</span>
+        </button>
+        <button type="button" class="nav-item" data-side-grade="4to Año">
+          <span class="nav-dot" style="background:#8430ce">4°</span>
+          <span class="nav-text">4to Año</span>
+        </button>
       </div>
 
-      <div class="filter-row">
-        <div class="filter-group" id="gradeFilters" aria-label="Filtrar por grado">
-          <button type="button" class="chip active" data-grade="Todos">Todos</button>
-          <button type="button" class="chip" data-grade="5to Año">5to Año</button>
-          <button type="button" class="chip" data-grade="4to Año">4to Año</button>
-          <button type="button" class="chip" data-grade="Laboratorio">Laboratorio</button>
-        </div>
-
-        <select id="typeFilter" class="select-filter" aria-label="Filtrar por tipo de material">
-          <option value="todos">Todos los materiales</option>
-          <option value="video">Con videos</option>
-          <option value="pdf">Con PDFs</option>
-          <option value="documento">Con presentaciones (PPTX/DOCX)</option>
-          <option value="imagen">Con láminas/imágenes</option>
-          <option value="enlace">Con enlaces externos</option>
-        </select>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Cursos disponibles</div>
+        <div id="sidebarClasses"></div>
       </div>
-    </section>
 
-    <!-- Cuadrícula de clases -->
-    <section class="container section-classes">
-      <div id="classesGrid" class="classes-grid"></div>
-      <div id="emptyState" class="empty-state hidden">
-        <h3>No se encontraron clases con esos filtros</h3>
-        <p>Prueba otra palabra clave o limpia los filtros para ver todo el contenido.</p>
-        <button type="button" class="btn btn-primary" id="btnResetFilters">Mostrar todas las clases</button>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Herramientas</div>
+        <button type="button" class="nav-item" id="sideBtnIupac">
+          <span class="nav-dot" style="background:#e37400">T</span>
+          <span class="nav-text">Tabla IUPAC rápida</span>
+        </button>
+        <button type="button" class="nav-item" id="sideBtnAdmin">
+          <span class="nav-dot" style="background:#5f6368">⚙</span>
+          <span class="nav-text" id="sideAdminText">Acceso docente</span>
+        </button>
       </div>
-    </section>
-  </main>
+    </aside>
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
 
-  <!-- Pie de página -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p><strong>Aula de Química — Profe Luis Javier</strong> • Publicado en GitHub Pages</p>
-      <p class="footer-links">
-        <a href="https://github.com/eblaguzmania-droid/Profe-Luis-Javier" target="_blank" rel="noopener">Repositorio en GitHub</a>
-      </p>
-    </div>
-  </footer>
+    <!-- Contenido principal -->
+    <main class="main-content" id="inicio">
+      <div class="content-inner">
+        <section class="welcome-bar">
+          <div>
+            <h1>Mis Clases de Química</h1>
+            <p id="siteSubtitle">Videos explicativos, presentaciones, guías PDF y láminas interactivas organizadas por unidad.</p>
+          </div>
+          <div class="stats-strip">
+            <span class="stat-pill"><strong id="statClases">0</strong> clases</span>
+            <span class="stat-pill"><strong id="statVideos">0</strong> videos</span>
+            <span class="stat-pill"><strong id="statDocs">0</strong> PDFs/PPTX</span>
+            <span class="stat-pill"><strong id="statRecursos">0</strong> materiales</span>
+          </div>
+        </section>
+
+        <section class="filters-bar">
+          <div class="chip-row" id="gradeFilters">
+            <button type="button" class="chip active" data-grade="Todos">Todas</button>
+            <button type="button" class="chip" data-grade="5to Año">5to Año</button>
+            <button type="button" class="chip" data-grade="Laboratorio">Laboratorio</button>
+            <button type="button" class="chip" data-grade="4to Año">4to Año</button>
+          </div>
+          <select id="typeFilter" class="select-clean" aria-label="Filtrar por tipo de material">
+            <option value="todos">Todos los materiales</option>
+            <option value="video">Con videos</option>
+            <option value="pdf">Con PDFs</option>
+            <option value="documento">Con PPTX / DOCX</option>
+            <option value="imagen">Con láminas</option>
+            <option value="enlace">Con enlaces externos</option>
+          </select>
+        </section>
+
+        <section>
+          <div id="classesGrid" class="classes-grid"></div>
+          <div id="emptyState" class="empty-state hidden">
+            <h3>No hay clases que coincidan con los filtros</h3>
+            <p>Intenta otra búsqueda o restablece los filtros para ver todo el contenido.</p>
+            <button type="button" class="btn btn-primary" id="btnResetFilters">Ver todas las clases</button>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span><strong>Aula de Química — Profe Luis Javier</strong> • Publicado en GitHub Pages</span>
+          <a href="https://github.com/eblaguzmania-droid/Profe-Luis-Javier" target="_blank" rel="noopener">Ver repositorio en GitHub</a>
+        </footer>
+      </div>
+    </main>
+  </div>
 
   <!-- Modal: Vista detallada de clase -->
   <div id="classModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-backdrop" data-close="classModal"></div>
     <div class="modal-dialog modal-xl">
-      <div class="modal-header">
+      <div class="modal-header banner-mode" id="classModalHeader">
         <div>
           <div class="modal-badges" id="modalBadges"></div>
           <h2 id="modalTitle"></h2>
         </div>
         <div class="modal-head-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="btnCopyLink">Copiar enlace</button>
+          <button type="button" class="btn btn-outline btn-sm hidden" id="btnAddToThisClass">+ Subir material</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyLink">Copiar enlace</button>
           <button type="button" class="btn-close" data-close="classModal" aria-label="Cerrar">&times;</button>
         </div>
       </div>
 
       <div class="modal-body class-detail-layout">
-        <!-- Visor principal (video / pdf / imagen / enlace) -->
-        <div class="viewer-col">
+        <div>
           <div id="activeViewer" class="viewer-stage"></div>
           <div id="activeViewerMeta" class="viewer-meta"></div>
 
           <div class="info-card">
-            <h3>Descripción de la clase</h3>
-            <p id="modalDesc"></p>
+            <h3>Acerca de esta clase</h3>
+            <p id="modalDesc" class="muted" style="color:var(--text)"></p>
             <div id="modalObjetivosWrap">
               <h4>Objetivos de aprendizaje</h4>
               <ul id="modalObjetivos" class="obj-list"></ul>
@@ -149,11 +164,10 @@
           </div>
         </div>
 
-        <!-- Lista lateral de recursos -->
-        <aside class="resources-col">
+        <aside>
           <div class="res-header">
-            <h3>Materiales de la clase</h3>
-            <span id="modalResCount" class="pill pill-sm">0</span>
+            <h3>Materiales de clase</h3>
+            <span id="modalResCount" class="meta-badge grade">0</span>
           </div>
           <div id="modalResourcesList" class="resources-list"></div>
         </aside>
@@ -161,14 +175,14 @@
     </div>
   </div>
 
-  <!-- Modal: Lightbox de imágenes / Tabla IUPAC rápida -->
+  <!-- Modal: Lightbox / Tabla IUPAC rápida -->
   <div id="lightboxModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close="lightboxModal"></div>
     <div class="modal-dialog modal-lg">
       <div class="modal-header">
         <h2 id="lightboxTitle">Vista ampliada</h2>
         <div class="modal-head-actions">
-          <a id="lightboxDownload" class="btn btn-ghost btn-sm" href="#" download>Descargar</a>
+          <a id="lightboxDownload" class="btn btn-outline btn-sm" href="#" download>Descargar</a>
           <button type="button" class="btn-close" data-close="lightboxModal" aria-label="Cerrar">&times;</button>
         </div>
       </div>
@@ -183,66 +197,142 @@
     </div>
   </div>
 
-  <!-- Modal: Panel Docente (Subir videos, PDFs, enlaces y gestionar clases) -->
+  <!-- Modal: Inicio de sesión / Activación de cuenta Admin multidispositivo -->
+  <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-backdrop" data-close="loginModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="meta-badge grade">CUENTA DOCENTE SEGURA</span>
+          <h2 id="loginTitle">Iniciar sesión como Administrador</h2>
+        </div>
+        <button type="button" class="btn-close" data-close="loginModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs-bar">
+          <button type="button" class="tab-btn active" data-ltab="ltabSignIn">Iniciar sesión</button>
+          <button type="button" class="tab-btn" data-ltab="ltabSetup">Activar / cambiar cuenta</button>
+          <button type="button" class="tab-btn" data-ltab="ltabLocal">Token temporal / local</button>
+        </div>
+
+        <!-- Tab 1: Login clásico (usuario + contraseña) -->
+        <div id="ltabSignIn" class="ltab-panel">
+          <div id="vaultMissingNotice" class="notice-box warn hidden">
+            Aún no se ha activado la cuenta Admin cifrada en este repositorio. Ve a la pestaña <strong>Activar / cambiar cuenta</strong> una sola vez para crear tu usuario y contraseña; después podrás iniciar sesión desde cualquier celular o computadora.
+          </div>
+          <form id="loginForm" class="form-stack">
+            <label class="field">
+              <span>Usuario docente</span>
+              <input type="text" id="lgUser" placeholder="Ej. profe.luis" required autocomplete="username">
+            </label>
+            <label class="field">
+              <span>Contraseña</span>
+              <input type="password" id="lgPass" placeholder="Tu contraseña" required autocomplete="current-password">
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="lgRemember">
+              <span>Mantener sesión abierta en este dispositivo</span>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btnLoginSubmit">Entrar como Admin</button>
+              <span id="lgStatus" class="status-msg"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 2: Activar / actualizar bóveda cifrada (AES-256-GCM + PBKDF2) -->
+        <div id="ltabSetup" class="ltab-panel hidden">
+          <div class="notice-box">
+            <strong>¿Cómo funciona?</strong> Tu token de GitHub se cifra en tu navegador con <strong>AES-256-GCM + PBKDF2 (250,000 iteraciones)</strong> usando tu contraseña y se guarda cifrado en <code>data/admin_vault.json</code>. Nunca queda expuesto en texto plano.
+          </div>
+          <form id="setupVaultForm" class="form-stack">
+            <div class="form-grid">
+              <label class="field">
+                <span>Nuevo usuario Admin</span>
+                <input type="text" id="svUser" placeholder="Ej. luis.javier" required>
+              </label>
+              <label class="field">
+                <span>Contraseña (mín. 8 caracteres)</span>
+                <input type="password" id="svPass" minlength="8" placeholder="Mínimo 8 caracteres" required>
+              </label>
+              <label class="field span-2">
+                <span>Confirmar contraseña</span>
+                <input type="password" id="svPass2" minlength="8" placeholder="Repite la contraseña" required>
+              </label>
+              <label class="field span-2">
+                <span>Fine-Grained Personal Access Token de GitHub</span>
+                <input type="password" id="svToken" placeholder="github_pat_..." required>
+              </label>
+            </div>
+            <ol class="guide-ol">
+              <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear Fine-Grained Token en GitHub</a>.</li>
+              <li>En <strong>Repository access</strong>, elige <em>Only select repositories</em> → <code>Profe-Luis-Javier</code>.</li>
+              <li>En <strong>Permissions → Contents</strong>, marca <strong>Read and write</strong> y genera el token.</li>
+              <li>Pégalo arriba y pulsa <strong>Guardar cuenta cifrada</strong>. ¡Listo para entrar desde cualquier dispositivo!</li>
+            </ol>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btnSetupVault">Guardar cuenta cifrada</button>
+              <span id="svStatus" class="status-msg"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 3: Token temporal o modo local -->
+        <div id="ltabLocal" class="ltab-panel hidden">
+          <div class="notice-box">
+            Útil para usar el Panel Docente en modo local (descargando <code>clases.json</code>) o conectando un token temporal sin crear bóveda.
+          </div>
+          <form id="tempTokenForm" class="form-stack">
+            <label class="field">
+              <span>Token temporal de GitHub (opcional)</span>
+              <input type="password" id="tmpToken" placeholder="github_pat_...">
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Conectar solo en este navegador</button>
+              <button type="button" class="btn btn-outline" id="btnEnterLocalMode">Abrir Panel en modo local</button>
+            </div>
+            <span id="tmpStatus" class="status-msg"></span>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Panel Docente -->
   <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
     <div class="modal-backdrop" data-close="adminModal"></div>
     <div class="modal-dialog modal-xl">
       <div class="modal-header">
         <div>
-          <span class="pill pill-sm pill-yellow">ADMINISTRACIÓN • API DE GITHUB</span>
-          <h2 id="adminModalTitle">Panel Docente</h2>
+          <span id="adminModeBadge" class="meta-badge grade">PANEL DOCENTE</span>
+          <h2 id="adminModalTitle">Gestión de Clases y Materiales</h2>
         </div>
         <button type="button" class="btn-close" data-close="adminModal" aria-label="Cerrar">&times;</button>
       </div>
 
-      <div class="modal-body admin-body">
-        <!-- Estado de conexión con GitHub -->
-        <div class="admin-card token-card">
-          <div class="token-row">
-            <div>
-              <h3>Conexión directa con GitHub</h3>
-              <p class="muted" id="tokenStatusText">Sin token configurado — puedes editar en modo local y descargar <code>clases.json</code>, o conectar un token para subir archivos directo a tu repositorio.</p>
-            </div>
-            <span id="tokenBadge" class="status-dot offline">Modo local</span>
-          </div>
-          <div class="token-controls">
-            <input type="password" id="ghTokenInput" placeholder="Pega tu Fine-Grained Personal Access Token (github_pat_...)" autocomplete="off">
-            <button type="button" class="btn btn-primary" id="btnSaveToken">Conectar</button>
-            <button type="button" class="btn btn-ghost" id="btnClearToken">Desconectar</button>
-          </div>
-          <details class="token-guide">
-            <summary>¿Cómo crear tu token de GitHub en 4 pasos? (se guarda solo en tu navegador)</summary>
-            <ol>
-              <li>Ve a <strong>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
-              <li>Pulsa <strong>Generate new token</strong> y elige solo el repositorio <code>eblaguzmania-droid/Profe-Luis-Javier</code>.</li>
-              <li>En <strong>Repository permissions</strong>, activa <strong>Contents: Read and write</strong>.</li>
-              <li>Copia el token generado y pégalo arriba. Nunca se sube al código de la página.</li>
-            </ol>
-          </details>
+      <div class="modal-body">
+        <div class="tabs-bar">
+          <button type="button" class="tab-btn active" data-tab="tabUpload">Subir material / enlace</button>
+          <button type="button" class="tab-btn" data-tab="tabNewClass">Crear / editar clase</button>
+          <button type="button" class="tab-btn" data-tab="tabManage">Gestionar clases</button>
+          <button type="button" class="tab-btn" data-tab="tabAccount">Cuenta Admin</button>
         </div>
 
-        <!-- Pestañas del Panel Docente -->
-        <div class="admin-tabs">
-          <button type="button" class="chip active" data-tab="tabUpload">Subir material / enlace</button>
-          <button type="button" class="chip" data-tab="tabNewClass">Crear / editar clase</button>
-          <button type="button" class="chip" data-tab="tabManage">Gestionar clases</button>
-        </div>
-
-        <!-- Tab 1: Subir archivo o enlace -->
+        <!-- Tab 1: Subir material -->
         <div id="tabUpload" class="admin-tab-panel">
-          <form id="uploadForm" class="admin-form">
+          <form id="uploadForm" class="form-stack">
             <div class="form-grid">
               <label class="field">
                 <span>Clase destino</span>
                 <select id="upClaseSelect" required></select>
               </label>
               <label class="field">
-                <span>Tipo de recurso</span>
+                <span>Tipo de material</span>
                 <select id="upTipoSelect" required>
-                  <option value="video">Video (MP4 / WebM o enlace YouTube/Vimeo)</option>
+                  <option value="video">Video (MP4 / WebM o YouTube/Vimeo)</option>
                   <option value="pdf">Guía o Presentación PDF</option>
-                  <option value="documento">Documento editable (PPTX / DOCX / XLSX)</option>
-                  <option value="imagen">Imagen / Lámina / Diagrama (PNG / JPG)</option>
+                  <option value="documento">Archivo editable (PPTX / DOCX / XLSX)</option>
+                  <option value="imagen">Imagen / Lámina / Diagrama</option>
                   <option value="enlace">Enlace externo (Drive, Quanta IA, formulario...)</option>
                 </select>
               </label>
@@ -252,48 +342,48 @@
               </label>
               <label class="field span-2">
                 <span>Descripción breve (opcional)</span>
-                <input type="text" id="upDesc" placeholder="Resumen corto de lo que contiene este recurso">
+                <input type="text" id="upDesc" placeholder="Resumen corto del contenido">
               </label>
             </div>
 
             <div class="source-switch">
-              <label><input type="radio" name="upSource" value="file" checked> Subir archivo desde mi equipo (recomendado ≤ 25 MB)</label>
+              <label><input type="radio" name="upSource" value="file" checked> Subir archivo desde mi dispositivo (≤ 25 MB)</label>
               <label><input type="radio" name="upSource" value="url"> Pegar enlace externo (YouTube, Vimeo, Drive, etc.)</label>
             </div>
 
             <div id="upFileBox" class="dropzone">
               <input type="file" id="upFileInput" accept=".mp4,.webm,.pdf,.pptx,.ppt,.docx,.doc,.xlsx,.png,.jpg,.jpeg,.webp">
               <p class="drop-title">Arrastra tu archivo aquí o haz clic para seleccionarlo</p>
-              <p class="muted" id="upFileInfo">Formatos: MP4, PDF, PPTX, DOCX, PNG, JPG • Límite recomendado en GitHub API: 25 MB</p>
+              <p class="muted" id="upFileInfo">MP4, PDF, PPTX, DOCX, PNG, JPG • Límite recomendado: 25 MB</p>
             </div>
 
             <div id="upUrlBox" class="field hidden">
               <span>URL del recurso externo</span>
-              <input type="url" id="upUrlInput" placeholder="https://vimeo.com/... o https://www.youtube.com/watch?v=... o enlace de Drive">
+              <input type="url" id="upUrlInput" placeholder="https://vimeo.com/... o https://www.youtube.com/watch?v=...">
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-accent" id="btnSubmitUpload">Publicar material en GitHub</button>
+              <button type="submit" class="btn btn-primary" id="btnSubmitUpload">Publicar material</button>
               <span id="upProgress" class="status-msg"></span>
             </div>
           </form>
         </div>
 
-        <!-- Tab 2: Crear o editar clase -->
+        <!-- Tab 2: Crear / editar clase -->
         <div id="tabNewClass" class="admin-tab-panel hidden">
-          <form id="classForm" class="admin-form">
+          <form id="classForm" class="form-stack">
             <input type="hidden" id="cfEditId">
             <div class="form-grid">
               <label class="field span-2">
                 <span>Título de la clase</span>
-                <input type="text" id="cfTitulo" placeholder="Ej. Hidrocarburos Insaturados: Alquenos y Alquinos" required>
+                <input type="text" id="cfTitulo" placeholder="Ej. Hidrocarburos Insaturados" required>
               </label>
               <label class="field">
                 <span>Grado / Categoría</span>
                 <select id="cfGrado">
                   <option value="5to Año">5to Año</option>
-                  <option value="4to Año">4to Año</option>
                   <option value="Laboratorio">Laboratorio</option>
+                  <option value="4to Año">4to Año</option>
                   <option value="3er Año">3er Año</option>
                 </select>
               </label>
@@ -306,45 +396,57 @@
                 <input type="text" id="cfDuracion" placeholder="Ej. 4 min / 45 min clase">
               </label>
               <label class="field">
-                <span>Color de acento</span>
-                <input type="color" id="cfColor" value="#00D4FF">
+                <span>Color del banner (Classroom)</span>
+                <input type="color" id="cfColor" value="#1967d2">
               </label>
               <label class="field span-2">
                 <span>Descripción</span>
-                <textarea id="cfDesc" rows="3" placeholder="Explica brevemente los conceptos principales de esta clase..." required></textarea>
+                <textarea id="cfDesc" rows="3" placeholder="Explica brevemente los temas tratados..." required></textarea>
               </label>
               <label class="field span-2">
                 <span>Objetivos de aprendizaje (uno por línea)</span>
-                <textarea id="cfObjetivos" rows="3" placeholder="Identificar dobles y triples enlaces.&#10;Aplicar las reglas IUPAC de numeración."></textarea>
+                <textarea id="cfObjetivos" rows="3" placeholder="Identificar dobles y triples enlaces.&#10;Aplicar las reglas IUPAC."></textarea>
               </label>
               <label class="field span-2">
-                <span>Imagen de portada (opcional: sube archivo PNG/JPG o deja la portada predeterminada)</span>
+                <span>Portada del banner (opcional PNG/JPG)</span>
                 <input type="file" id="cfCoverFile" accept=".png,.jpg,.jpeg,.webp">
               </label>
             </div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-accent" id="btnSaveClass">Guardar clase</button>
-              <button type="button" class="btn btn-ghost hidden" id="btnCancelEdit">Cancelar edición</button>
+              <button type="submit" class="btn btn-primary" id="btnSaveClass">Guardar clase</button>
+              <button type="button" class="btn btn-outline hidden" id="btnCancelEdit">Cancelar edición</button>
               <span id="cfStatus" class="status-msg"></span>
             </div>
           </form>
         </div>
 
-        <!-- Tab 3: Gestionar clases y recursos existentes -->
+        <!-- Tab 3: Gestionar clases -->
         <div id="tabManage" class="admin-tab-panel hidden">
           <div class="manage-toolbar">
-            <p class="muted">Edita, elimina recursos o descarga el archivo <code>data/clases.json</code> para subirlo con <code>scripts/publicar.ps1</code>.</p>
-            <button type="button" class="btn btn-primary btn-sm" id="btnDownloadJson">Descargar clases.json</button>
+            <span class="muted">Edita clases, quita recursos o descarga <code>clases.json</code> para subirlo con <code>scripts/publicar.ps1</code>.</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnDownloadJson">Descargar clases.json</button>
           </div>
           <div id="manageList" class="manage-list"></div>
+        </div>
+
+        <!-- Tab 4: Cuenta Admin -->
+        <div id="tabAccount" class="admin-tab-panel hidden">
+          <div class="info-card" id="accountInfoCard">
+            <h3>Estado de la cuenta Admin</h3>
+            <p id="accountSummary" class="muted" style="margin:0.4rem 0 0.9rem"></p>
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btnOpenVaultSetup">Configurar / cambiar usuario y contraseña</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btnAccountLogout">Cerrar sesión</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Notificación toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
   <script src="js/admin.js"></script>
 </body>

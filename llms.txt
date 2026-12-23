@@ -58,6 +58,9 @@
   - [PDF] Tabla de Prioridad IUPAC + Guía Polifuncionales (PDF): https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/docs/Tabla_Prioridad_Grupos_Funcionales.pdf
     - Documento de 2 páginas con prioridades 1–16 y ejemplos de 2, 3 y 4 grupos.
     - Embed iframe URL: https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-tabla-pdf
+  - [PDF] Guía paso a paso — 40 Ejercicios de Oxigenados (PDF): https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/docs/Guia_Paso_a_Paso_Compuestos_Oxigenados_40_Ejercicios.pdf
+    - 13 páginas: método paso a paso, 20 ejercicios de nomenclatura, 20 de representación estructural y solucionario completo con diagramas 2D.
+    - Embed iframe URL: https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-guia-40
   - [Lámina / Imagen] Lámina: Tabla de Prioridad IUPAC (1–16): https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/images/01_Tabla_Prioridad_IUPAC.png
     - Estructura básica, sufijo, prefijo y ejemplo por grupo funcional.
     - Embed iframe URL: https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-img-1

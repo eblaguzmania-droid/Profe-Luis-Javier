@@ -86,6 +86,13 @@
           "descripcion": "Documento de 2 páginas con prioridades 1–16 y ejemplos de 2, 3 y 4 grupos."
         },
         {
+          "id": "rec-oxi-guia-40",
+          "tipo": "pdf",
+          "titulo": "Guía paso a paso — 40 Ejercicios de Oxigenados (PDF)",
+          "url": "media/docs/Guia_Paso_a_Paso_Compuestos_Oxigenados_40_Ejercicios.pdf",
+          "descripcion": "13 páginas: método paso a paso, 20 ejercicios de nomenclatura, 20 de representación estructural y solucionario completo con diagramas 2D."
+        },
+        {
           "id": "rec-oxi-img-1",
           "tipo": "imagen",
           "titulo": "Lámina: Tabla de Prioridad IUPAC (1–16)",

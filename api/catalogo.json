@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-23T19:48:02Z",
+  "generatedAt": "2026-12-23T20:10:10Z",
   "baseUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/",
   "endpoints": {
     "home": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/",
@@ -18,7 +18,7 @@
     "branch": "main"
   },
   "totalClases": 3,
-  "totalRecursos": 16,
+  "totalRecursos": 17,
   "clases": [
     {
       "id": "polaridad-molecular-3d",
@@ -121,6 +121,16 @@
           "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/docs/Tabla_Prioridad_Grupos_Funcionales.pdf",
           "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-tabla-pdf",
           "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&amp;recurso=rec-oxi-tabla-pdf\" width=\"100%\" height=\"620\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
+        },
+        {
+          "id": "rec-oxi-guia-40",
+          "tipo": "pdf",
+          "titulo": "Guía paso a paso — 40 Ejercicios de Oxigenados (PDF)",
+          "descripcion": "13 páginas: método paso a paso, 20 ejercicios de nomenclatura, 20 de representación estructural y solucionario completo con diagramas 2D.",
+          "relativeUrl": "media/docs/Guia_Paso_a_Paso_Compuestos_Oxigenados_40_Ejercicios.pdf",
+          "directUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/media/docs/Guia_Paso_a_Paso_Compuestos_Oxigenados_40_Ejercicios.pdf",
+          "embedUrl": "https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&recurso=rec-oxi-guia-40",
+          "iframeHtml": "<iframe src=\"https://eblaguzmania-droid.github.io/Profe-Luis-Javier/embed.html?clase=nomenclatura-oxigenados&amp;recurso=rec-oxi-guia-40\" width=\"100%\" height=\"620\" style=\"border:0;border-radius:10px;overflow:hidden;\" allow=\"autoplay; fullscreen; picture-in-picture\" allowfullscreen loading=\"lazy\"></iframe>"
         },
         {
           "id": "rec-oxi-img-1",
